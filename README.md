@@ -102,7 +102,7 @@ Run on Linux (using Docker):
 
 Run on macos (ran directly):
 
-
+<img width="1002" height="262" alt="Screenshot 2026-04-25 at 11 47 26 PM" src="https://github.com/user-attachments/assets/5ff1b7ea-43c9-4dc2-8f60-8c90ab536600" />
 
 All platforms produce the same result. The application can read and write to the Access database on all platforms without any issues.
 
