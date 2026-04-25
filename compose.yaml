@@ -1,0 +1,7 @@
+﻿services:
+  netucanaccessapp:
+    image: netucanaccessapp
+    build:
+      context: .
+      dockerfile: NetUCanAccessApp/Dockerfile
+
