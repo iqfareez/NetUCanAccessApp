@@ -106,4 +106,4 @@ Run on macos (ran directly):
 
 All platforms produce the same result. The application can read and write to the Access database on all platforms without any issues.
 
-<img width="1890" height="399" alt="image" src="https://github.com/user-attachments/assets/5e66dc11-804a-4773-9d90-881890e575e0" />
+<img width="1855" height="343" alt="result access exported" src="https://github.com/user-attachments/assets/b483fa7a-7b09-4966-852e-29f0c1499c13" />
