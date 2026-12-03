@@ -31,7 +31,7 @@ public class AccessExporter
         const string insertSql = "INSERT INTO [Contacts] (ID, [First Name], [Last Name], [Address], [Occupation], [Age], [Remarks]) VALUES(?, ?, ?, ?, ?, ?, ?);";
         using (var insertStatement = connection.prepareStatement(insertSql))
         {
-            var randomKey = new Random().Next(600, 9000);
+            var randomKey = new Random().Next(30);
             insertStatement.setInt(1, randomKey);
             insertStatement.setString(2, "Saiful");
             insertStatement.setString(3, "Ahmad");
@@ -67,6 +67,36 @@ public class AccessExporter
                 resultSet.getString("Occupation"),
                 resultSet.getInt("Age"),
                 resultSet.getString("Remarks"));
+        }
+        
+        // TIP: Use preparedStatement method instead of createStatement to avoid possibly unwanted behavior.
+        // Bad Example 1:
+        var randomNum = new Random().Next(30, 50);
+        var badInsertStatement = $"INSERT INTO [Contacts] (ID, [First Name], [Last Name]) VALUES ({randomNum}, 'Bad Example 1', 'My text have [square bracket]. Hi.')";
+        using var createStatement = connection.createStatement();
+        createStatement.execute(badInsertStatement);
+        
+        // Good Example 1:
+        var goodInsertStatement = "INSERT INTO [Contacts] (ID, [First Name], [Last Name]) VALUES (?, ?, ?)";
+        using (var goodStatement = connection.prepareStatement(goodInsertStatement))
+        {
+            goodStatement.setInt(1, ++randomNum); 
+            goodStatement.setString(2, "Good Example 2");
+            goodStatement.setString(3, "My text have [square bracket]. Hi.");
+            goodStatement.executeUpdate();
+        }
+        
+        // Bad Example 2:
+        badInsertStatement = $"INSERT INTO [Contacts] (ID, [First Name], [Last Name]) VALUES ({++randomNum}, 'Bad Example 2', 'SomeText; Union; World')";
+        createStatement.execute(badInsertStatement);
+        
+        // Good Example 2:
+        using (var goodStatement = connection.prepareStatement(goodInsertStatement))
+        {
+            goodStatement.setInt(1, ++randomNum); 
+            goodStatement.setString(2, "Good Example 3");
+            goodStatement.setString(3, "SomeText; Union; World");
+            goodStatement.executeUpdate();
         }
 
         // Disconnect db
